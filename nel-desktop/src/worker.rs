@@ -181,10 +181,18 @@ pub(crate) fn draft_tool(run: &mut Run<'_>, sb: &Sandbox, creating: bool, args: 
             Err(t!("rs.worker.out_of_scope", path = rel, files = ctx.scope.join(", ")))
         } else if creating {
             let content = args["content"].as_str().unwrap_or_default();
-            if ctx.draft.contains_key(&rel) || fs::symlink_metadata(&abs).is_ok() {
+            let exists = ctx.draft.contains_key(&rel) || fs::symlink_metadata(&abs).is_ok();
+            if exists && !args["overwrite"].as_bool().unwrap_or(false) {
                 Err(t!("rs.file.exists", path = rel))
             } else if content.len() as u64 > agent::MAX_FILE_BYTES {
                 Err(t!("rs.file.content_too_big", path = rel, max = agent::MAX_FILE_BYTES / 1000))
+            } else if exists {
+                // overwrite : le texte d'avant (brouillon, ou disque) ; un fichier créé dans le brouillon le reste.
+                let current = match ctx.draft.get(&rel) {
+                    Some(d) => Ok(d.after.clone()),
+                    None => agent::read_text(&abs, &rel),
+                };
+                current.map(|cur| (Some(cur), content.to_string()))
             } else {
                 Ok((None, content.to_string()))
             }
@@ -194,7 +202,8 @@ pub(crate) fn draft_tool(run: &mut Run<'_>, sb: &Sandbox, creating: bool, args: 
                 None => agent::read_text(&abs, &rel),
             };
             current.and_then(|cur| {
-                let after = agent::edit_text(&rel, &cur, args["old_text"].as_str().unwrap_or_default(), args["new_text"].as_str().unwrap_or_default())?;
+                let all = args["replace_all"].as_bool().unwrap_or(false);
+                let after = agent::edit_text(&rel, &cur, args["old_text"].as_str().unwrap_or_default(), args["new_text"].as_str().unwrap_or_default(), all)?;
                 Ok((Some(cur), after))
             })
         };
@@ -209,11 +218,16 @@ pub(crate) fn draft_tool(run: &mut Run<'_>, sb: &Sandbox, creating: bool, args: 
         Ok((prev, after)) => {
             let lines = diff(prev.as_deref().unwrap_or_default(), &after);
             let (added, removed) = count(&lines);
+            let key = match (creating, prev.is_some()) {
+                (true, false) => "rs.step.create",
+                (true, true) => "rs.step.overwrite",
+                _ => "rs.step.edit",
+            };
             run.step(json!({
-                "kind": kind, "title": t!(if creating { "rs.step.create" } else { "rs.step.edit" }, path = rel, added = added, removed = removed), "path": rel,
+                "kind": if prev.is_some() { "edit" } else { "write" }, "title": t!(key, path = rel, added = added, removed = removed), "path": rel,
                 "added": added, "removed": removed, "diff": diff_json(&lines), "status": "draft",
             }));
-            Done::Result(format!("« {rel} » {} dans ton brouillon (+{added} −{removed} lignes). L'utilisateur le revoit à la fin.", if creating { "créé" } else { "modifié" }))
+            Done::Result(format!("« {rel} » {} dans ton brouillon (+{added} −{removed} lignes). L'utilisateur le revoit à la fin.", if prev.is_none() { "créé" } else if creating { "remplacé" } else { "modifié" }))
         }
     }
 }
@@ -933,8 +947,8 @@ mod tests {
         assert_eq!(c.created_under("src"), ["ui/n.js"]);
         assert!(c.created_under("lib").is_empty());
         assert_eq!(c.texts().len(), 2);
-        assert_eq!(agent::edit_text("x", "a\nb\n", "b", "c").unwrap(), "a\nc\n");
-        assert!(agent::edit_text("x", "a\na\n", "a", "c").unwrap_err().fr().contains("2 fois"));
+        assert_eq!(agent::edit_text("x", "a\nb\n", "b", "c", false).unwrap(), "a\nc\n");
+        assert!(agent::edit_text("x", "a\na\n", "a", "c", false).unwrap_err().fr().contains("2 fois"));
         fs::remove_dir_all(&d).unwrap();
     }
 

@@ -209,6 +209,8 @@ export function stepText(st, field, which = 'ui') {
   let v = st?.[field];
   if (v === undefined || v === null) return '';
   if (typeof v === 'string' && !st.v && legacyTrusted(st, field)) v = legacyDecode(v);
+  // Les écritures en erreur des versions 1.2.0 et avant : titre sans les nombres de lignes (« +{added} −{removed} »).
+  if (isCoded(v) && (v.$t === 'rs.step.edit' || v.$t === 'rs.step.create') && v.p?.added === undefined) v = { $t: `${v.$t}_title`, p: v.p };
   return isCoded(v) ? renderMsg(v, which) : String(v);
 }
 

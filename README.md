@@ -291,8 +291,8 @@ la conversation. Les `.nelmodel` et les modèles GGUF de ce PC n'y ont pas accè
 | `list_files` | Liste les fichiers (sans dossiers cachés, `node_modules`, `target`…, sans suivre les liens) |
 | `read_file` | Lit un fichier texte (100 Ko au plus), avec les numéros de ligne |
 | `search` | Cherche un texte dans les fichiers (« chemin:ligne: texte ») |
-| `write_file` | Crée un nouveau fichier — **avec ton accord** |
-| `edit_file` | Remplace un passage d'un fichier — **avec ton accord** |
+| `write_file` | Crée un nouveau fichier, ou en remplace un entièrement (`overwrite`) — **avec ton accord** |
+| `edit_file` | Remplace un passage d'un fichier (ou chaque occurrence : `replace_all`) — **avec ton accord** |
 | `update_plan` | Donne ou met à jour le plan de la demande (à faire, en cours, fait) |
 | `run_command` | Lance un programme, **sans shell** — **avec ton accord** (sauf liste autorisée) |
 | `spawn_explorer` | Lance un explorateur qui lit le projet et rend un résumé (lecture seulement) |

@@ -4,6 +4,27 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Non publié]
 
+### Ajouté
+
+- **`write_file` avec `overwrite: true`** : le mode Agent peut remplacer entièrement un fichier existant (diff montré,
+  avec ton accord ; jamais un fichier protégé). Avant, un modèle qui n'arrivait pas à modifier un fichier tournait en
+  rond sans pouvoir le réécrire.
+- **`edit_file` avec `replace_all: true`** : remplace chaque occurrence du passage (une couleur répétée dans un CSS…).
+
+### Corrigé
+
+- **Modifications du mode Agent qui échouaient en boucle** (« old_text introuvable ») : le passage est maintenant
+  retrouvé même avec les numéros de ligne de `read_file` recopiés, des espaces en fin de ligne, des fins de ligne
+  `\r\n` / `\n` différentes ou une indentation décalée (l'indentation du fichier est gardée) ; toujours un seul
+  passage, sinon l'erreur « N fois ». Un passage vraiment introuvable cite la ligne la plus proche (jamais pour un
+  fichier protégé). Les consignes disent de ne pas recopier les numéros, de prendre un passage court, de réécrire le
+  fichier après deux échecs, et de ne pas passer par `run_command` (cat, rm…) pour les fichiers. Aussi pour les
+  travailleurs.
+- **`search` sur un fichier** (`path` = un fichier, pas un dossier) : ne cherchait nulle part et rendait « 0 résultat ».
+- **Titre d'une écriture en erreur** : « Modification de x (+{added} −{removed}) » s'affichait avec les accolades ;
+  maintenant « Modification de x » (anciennes conversations comprises).
+- **Lecture d'une partie d'un fichier** : l'étape montre les lignes lues, plus tout le fichier.
+
 ## [1.2.0] - 2026-11-25
 
 En bref : le mode Agent peut répartir le travail entre des **travailleurs** qui écrivent en parallèle dans un

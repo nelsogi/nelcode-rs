@@ -770,8 +770,8 @@
   "rs.edit.changed_meanwhile": "\"{path}\" changed during the review: nothing is written",
   "rs.edit.link_meanwhile": "\"{path}\" now goes through a link or junction: nothing is written",
   "rs.edit.old_empty": "old_text is empty: give the exact passage to replace",
-  "rs.edit.old_many": "old_text appears {n} times in \"{path}\": give a longer passage that appears only once",
-  "rs.edit.old_missing": "old_text not found in \"{path}\": it must be copied exactly (spaces and line breaks included)",
+  "rs.edit.old_many": "old_text appears {n} times in \"{path}\": give a longer passage that appears only once, or replace_all: true to replace them all",
+  "rs.edit.old_missing": "old_text not found in \"{path}\": it must be copied exactly (spaces and line breaks included, without read_file's line numbers)",
   "rs.edit.too_big": "\"{path}\" would become too big ({max} KB at most)",
   "rs.explorer.disabled": "explorers are disabled in the settings",
   "rs.explorer.empty_task": "task is empty: tell the explorer what it must find",
@@ -782,7 +782,7 @@
   },
   "rs.explorer.tool_not_allowed": "the tool \"{name}\" is not allowed for an explorer: it can only read (list_files, read_file, search); it writes nothing, starts no command or explorer, and does not touch the plan",
   "rs.file.content_too_big": "content too big for \"{path}\" ({max} KB at most)",
-  "rs.file.exists": "\"{path}\" already exists: use edit_file to change it",
+  "rs.file.exists": "\"{path}\" already exists: use edit_file to change it, or write_file with overwrite: true to replace it entirely",
   "rs.file.missing": "file not found: {path}",
   "rs.file.not_a_file": "\"{path}\" is not a file",
   "rs.file.not_text": "\"{path}\" is not a text file",
@@ -1462,5 +1462,9 @@
   "util.copier_code": "Copy the code",
   "util.fermer": "Close",
   "util.fermer_notification": "Close the notification",
-  "util.ok": "OK"
+  "util.ok": "OK",
+  "rs.edit.old_missing_near": "old_text not found in \"{path}\": it must be copied exactly (spaces and line breaks included, without read_file's line numbers). Its start looks like line {line}: \"{text}\". Read that passage again with read_file, or replace the whole file with write_file and overwrite: true",
+  "rs.file.overwrite_protected": "\"{path}\" is a protected file: it can't be replaced entirely, use edit_file",
+  "rs.step.overwrite": "Replacing {path} (+{added} −{removed})",
+  "rs.step.overwrite_protected": "Replacing {path} (+{added} −{removed}) — protected file"
 }

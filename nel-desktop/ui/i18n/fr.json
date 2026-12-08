@@ -770,8 +770,8 @@
   "rs.edit.changed_meanwhile": "« {path} » a changé pendant la validation : rien n'est écrit",
   "rs.edit.link_meanwhile": "« {path} » passe maintenant par un lien ou une jonction : rien n'est écrit",
   "rs.edit.old_empty": "old_text est vide : donne le passage exact à remplacer",
-  "rs.edit.old_many": "old_text apparaît {n} fois dans « {path} » : donne un passage plus long, qui n'y est qu'une fois",
-  "rs.edit.old_missing": "old_text introuvable dans « {path} » : il doit être copié exactement (espaces et retours à la ligne compris)",
+  "rs.edit.old_many": "old_text apparaît {n} fois dans « {path} » : donne un passage plus long, qui n'y est qu'une fois, ou replace_all: true pour tous les remplacer",
+  "rs.edit.old_missing": "old_text introuvable dans « {path} » : il doit être copié exactement (espaces et retours à la ligne compris, sans les numéros de ligne de read_file)",
   "rs.edit.too_big": "« {path} » deviendrait trop gros (au plus {max} Ko)",
   "rs.explorer.disabled": "les explorateurs sont désactivés dans les réglages",
   "rs.explorer.empty_task": "task est vide : dis à l'explorateur ce qu'il doit trouver",
@@ -782,7 +782,7 @@
   },
   "rs.explorer.tool_not_allowed": "l'outil « {name} » n'est pas permis à un explorateur : il ne peut que lire (list_files, read_file, search) ; il n'écrit rien, ne lance ni commande ni explorateur, et ne touche pas au plan",
   "rs.file.content_too_big": "contenu trop gros pour « {path} » (au plus {max} Ko)",
-  "rs.file.exists": "« {path} » existe déjà : utilise edit_file pour le modifier",
+  "rs.file.exists": "« {path} » existe déjà : utilise edit_file pour le modifier, ou write_file avec overwrite: true pour le remplacer entièrement",
   "rs.file.missing": "fichier introuvable : {path}",
   "rs.file.not_a_file": "« {path} » n'est pas un fichier",
   "rs.file.not_text": "« {path} » n'est pas un fichier texte",
@@ -1462,5 +1462,9 @@
   "util.copier_code": "Copier le code",
   "util.fermer": "Fermer",
   "util.fermer_notification": "Fermer la notification",
-  "util.ok": "OK"
+  "util.ok": "OK",
+  "rs.edit.old_missing_near": "old_text introuvable dans « {path} » : il doit être copié exactement (espaces et retours à la ligne compris, sans les numéros de ligne de read_file). Son début ressemble à la ligne {line} : « {text} ». Relis ce passage avec read_file, ou remplace tout le fichier avec write_file et overwrite: true",
+  "rs.file.overwrite_protected": "« {path} » est un fichier protégé : il ne peut pas être remplacé entièrement, utilise edit_file",
+  "rs.step.overwrite": "Remplacement de {path} (+{added} −{removed})",
+  "rs.step.overwrite_protected": "Remplacement de {path} (+{added} −{removed}) — fichier protégé"
 }

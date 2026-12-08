@@ -39,6 +39,12 @@ const SCRIPTS = {
     call('write_file', { path: 'src/Program.cs', content: 'écrasé' }), call('delete_file', { path: 'src/Program.cs' }), { name: 'read_file', raw: '{"path": ' },
   ]],
   boucle: () => ['', [call('list_files', {})]],
+  // Ce que les petits modèles font : chercher dans un fichier, recopier les numéros de ligne, réécrire un fichier.
+  remplacement: (n) => n ? ['Fini.', []] : ['', [
+    call('search', { query: 'PUBLIC VOID', path: 'src/Player.cs' }),
+    call('edit_file', { path: 'src/Player.cs', old_text: '    1  class Player {', new_text: '    1  class Joueur {' }),
+    call('write_file', { path: 'notes/remplace.txt', content: 'nouveau\n', overwrite: true }),
+  ]],
   // Fichiers protégés et noms réservés
   protege: (n) => [['', [call('read_file', { path: '.env' })]], ['', [call('read_file', { path: 'certs/server.pem' })]], ['', [call('read_file', { path: '.git/config' })]], ['', [call('read_file', { path: 'notes.secret' })]]][n] ?? ['Lu ce qui était permis.', []],
   'recherche-protegee': (n) => n ? ['Recherche faite.', []] : ['', [call('search', { query: 'motdepasse' })]],
@@ -348,7 +354,32 @@ test('erreurs d\'écriture : passage absent ou répété, fichier existant, outi
   assert.match(results[3], /l'outil « delete_file » n'existe pas/);
   assert.match(results[4], /arguments JSON invalides/);
   assert.ok((await lastMsg()).agent.steps.every((s) => s.status === 'error'));
+  // Le titre d'une écriture en erreur n'a pas de nombres de lignes à afficher (ni « {added} »).
+  const titles = await A.ev(`[...${steps}].map((s) => s.querySelector('.title').textContent)`);
+  assert.ok(titles.slice(0, 3).every((t) => /^(Modification|Création) de src\/P\w+\.cs$/.test(t)), titles.join('\n'));
   assert.deepEqual([read('src/Program.cs'), read('src/Player.cs')], before);
+});
+
+test('recherche dans un fichier, numéros de ligne recopiés dans old_text, write_file avec overwrite', async () => {
+  const player = read('src/Player.cs');
+  fs.mkdirSync(path.join(DIR, 'notes'), { recursive: true });
+  fs.writeFileSync(path.join(DIR, 'notes/remplace.txt'), 'ancien\n');
+  try {
+    await start('remplacement', 'Renomme Player');
+    await decide(1, 'Accepter');
+    await decide(2, 'Accepter');
+    await finish();
+    const results = toolResults();
+    assert.match(results[0], /^src\/Player\.cs:2: public void Run/);
+    assert.match(results[1], /« src\/Player\.cs » modifié \(\+1 −1/);
+    assert.match(results[2], /« notes\/remplace\.txt » remplacé/);
+    assert.equal(read('src/Player.cs'), player.replace('class Player {', 'class Joueur {'));
+    assert.equal(read('notes/remplace.txt'), 'nouveau\n');
+    assert.match(await A.ev(`${stepEl(2)}.querySelector('.title').textContent`), /^Remplacement de notes\/remplace\.txt \(\+1 −1\)$/);
+  } finally {
+    fs.writeFileSync(path.join(DIR, 'src/Player.cs'), player);
+    fs.rmSync(path.join(DIR, 'notes/remplace.txt'), { force: true });
+  }
 });
 
 test('nombre maximal de tours (réglable)', async () => {
