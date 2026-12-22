@@ -51,7 +51,7 @@ Nel Code is made first for **Windows**. The **Linux** and **macOS** versions are
 
 ### Windows
 
-1. Download `Nel Code_1.2.0_x64-setup.exe`.
+1. Download `Nel Code_1.3.0_x64-setup.exe`.
 2. Run it (in English or French, depending on Windows' language). The installer is **not signed**: if Windows
    SmartScreen shows "Windows protected your PC", click "More info", then "Run anyway".
 3. **WebView2** is required (already there on up-to-date Windows 10 and 11). If it is missing, the installer installs
@@ -64,9 +64,9 @@ responses.
 
 Two packages, for 64-bit PCs (x86_64) with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36…):
 
-- **AppImage** (`Nel Code_1.2.0_amd64.AppImage`): `chmod +x`, then run it. It **updates itself**. Without FUSE (some
+- **AppImage** (`Nel Code_1.3.0_amd64.AppImage`): `chmod +x`, then run it. It **updates itself**. Without FUSE (some
   recent distributions), install `libfuse2`, or run it with `APPIMAGE_EXTRACT_AND_RUN=1`.
-- **.deb** (Debian, Ubuntu): `sudo apt install "./Nel Code_1.2.0_amd64.deb"`. The package **does not update itself**:
+- **.deb** (Debian, Ubuntu): `sudo apt install "./Nel Code_1.3.0_amd64.deb"`. The package **does not update itself**:
   for a new version, download the new `.deb` and install it the same way.
 
 WebKitGTK 4.1 is required (already there on a recent GNOME or KDE desktop; otherwise the `.deb` installs it). API keys
@@ -75,7 +75,7 @@ cannot keep a key.
 
 ### macOS (experimental)
 
-1. Download `Nel Code_1.2.0_universal.dmg` (Intel and Apple Silicon Macs, macOS 11 or newer), open it and drag Nel Code
+1. Download `Nel Code_1.3.0_universal.dmg` (Intel and Apple Silicon Macs, macOS 11 or newer), open it and drag Nel Code
    into **Applications**.
 2. The app is **not signed** by an Apple developer: on first launch, macOS says it cannot verify the developer (or that
    the app is "damaged"). To open it anyway:
@@ -99,7 +99,7 @@ Then, in Ubuntu:
 ```bash
 sudo apt update && sudo apt install -y libfuse2t64 gnome-keyring
 # The .deb (or the AppImage, with chmod +x) downloaded from the Releases:
-sudo apt install -y "./Nel Code_1.2.0_amd64.deb"
+sudo apt install -y "./Nel Code_1.3.0_amd64.deb"
 # Then Nel Code in the applications menu (WSLg opens its window on Windows).
 ```
 
@@ -281,8 +281,8 @@ Qwen3…), the **Agent** button (at the top, or `/agent`) lets the model work in
 | `list_files` | Lists files (without hidden folders, `node_modules`, `target`…, without following links) |
 | `read_file` | Reads a text file (100 KB at most), with line numbers |
 | `search` | Searches for a text in the files ("path:line: text") |
-| `write_file` | Creates a new file — **with your approval** |
-| `edit_file` | Replaces a passage of a file — **with your approval** |
+| `write_file` | Creates a new file, or replaces one entirely (`overwrite`) — **with your approval** |
+| `edit_file` | Replaces a passage of a file (or every occurrence: `replace_all`) — **with your approval** |
 | `update_plan` | Gives or updates the request's plan (to do, in progress, done) |
 | `run_command` | Runs a program, **without a shell** — **with your approval** (except the allowed list) |
 | `spawn_explorer` | Starts an explorer that reads the project and returns a summary (read-only) |

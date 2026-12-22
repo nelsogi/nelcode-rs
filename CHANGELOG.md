@@ -4,6 +4,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le p
 
 ## [Non publié]
 
+## [1.3.0] - 2026-12-22
+
+En bref : le mode Agent **ne tourne plus en rond quand il modifie un fichier** (le passage à remplacer est retrouvé
+malgré les numéros de ligne recopiés, les espaces de fin, les fins de ligne ou l'indentation décalée) ; il peut
+**réécrire un fichier entier** (`overwrite`) ou remplacer **toutes les occurrences** d'un passage (`replace_all`),
+toujours avec ton accord ; `search` fonctionne aussi sur un seul fichier.
+
 ### Ajouté
 
 - **`write_file` avec `overwrite: true`** : le mode Agent peut remplacer entièrement un fichier existant (diff montré,

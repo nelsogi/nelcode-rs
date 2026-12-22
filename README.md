@@ -51,7 +51,7 @@ fonctions (sauf le pack GPU, Windows seulement), mais moins éprouvées. Tous le
 
 ### Windows
 
-1. Télécharge `Nel Code_1.2.0_x64-setup.exe`.
+1. Télécharge `Nel Code_1.3.0_x64-setup.exe`.
 2. Lance-le. L'installateur n'est **pas signé** : si Windows SmartScreen affiche « Windows a protégé votre ordinateur »,
    clique sur « Informations complémentaires », puis « Exécuter quand même ».
 3. Il faut **WebView2** (déjà présent sur Windows 10 et 11 à jour). S'il manque, l'installateur l'installe tout seul
@@ -64,9 +64,9 @@ accélère les réponses.
 
 Deux paquets, pour les PC 64 bits (x86_64) avec une glibc 2.35 ou plus récente (Ubuntu 22.04, Debian 12, Fedora 36…) :
 
-- **AppImage** (`Nel Code_1.2.0_amd64.AppImage`) : `chmod +x` puis lance-le. Elle **se met à jour toute seule**.
+- **AppImage** (`Nel Code_1.3.0_amd64.AppImage`) : `chmod +x` puis lance-le. Elle **se met à jour toute seule**.
   Sans FUSE (certaines distributions récentes), installe `libfuse2`, ou lance-la avec `APPIMAGE_EXTRACT_AND_RUN=1`.
-- **.deb** (Debian, Ubuntu) : `sudo apt install "./Nel Code_1.2.0_amd64.deb"`. Le paquet **ne se met pas à jour
+- **.deb** (Debian, Ubuntu) : `sudo apt install "./Nel Code_1.3.0_amd64.deb"`. Le paquet **ne se met pas à jour
   tout seul** : pour une nouvelle version, télécharge le nouveau `.deb` et installe-le de la même façon.
 
 Il faut WebKitGTK 4.1 (déjà là sur un bureau GNOME ou KDE récent ; sinon le `.deb` l'installe). Les clés API sont
@@ -75,7 +75,7 @@ fonctionne, mais ne peut pas garder de clé.
 
 ### macOS (expérimental)
 
-1. Télécharge `Nel Code_1.2.0_universal.dmg` (Mac Intel et Apple Silicon, macOS 11 ou plus récent), ouvre-le et
+1. Télécharge `Nel Code_1.3.0_universal.dmg` (Mac Intel et Apple Silicon, macOS 11 ou plus récent), ouvre-le et
    glisse Nel Code dans **Applications**.
 2. L'appli n'est **pas signée** par un développeur Apple : au premier lancement, macOS dit qu'il ne peut pas vérifier
    le développeur (ou que l'appli est « endommagée »). Pour l'ouvrir quand même :
@@ -100,7 +100,7 @@ Puis, dans Ubuntu :
 ```bash
 sudo apt update && sudo apt install -y libfuse2t64 gnome-keyring
 # Le .deb (ou l'AppImage, avec chmod +x) téléchargé dans les Releases :
-sudo apt install -y "./Nel Code_1.2.0_amd64.deb"
+sudo apt install -y "./Nel Code_1.3.0_amd64.deb"
 # Puis Nel Code dans le menu des applications (WSLg ouvre sa fenêtre sous Windows).
 ```
 
